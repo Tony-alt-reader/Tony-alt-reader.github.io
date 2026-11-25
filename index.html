@@ -61,9 +61,6 @@ h1,h2,h3{font-weight:800;text-wrap:balance;margin:0;letter-spacing:-.01em}
 .topbar{display:flex;align-items:center;gap:var(--s3);min-height:44px}
 .brand{display:flex;align-items:center;gap:var(--s2);font:800 17px/1 var(--text);text-decoration:none}
 .brand svg{width:26px;height:26px;border-radius:7px}
-.sync{margin-left:auto;font-size:13px;color:var(--on-shell-2);display:flex;align-items:center;gap:6px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--on-shell-2)}
-.dot.ok{background:#8fe0b2}.dot.warn{background:#ffb3d4}
 .band h1{font-size:34px;line-height:38px;margin-top:var(--s5)}
 .band .lede{text-wrap:pretty;margin:var(--s2) 0 0;font-size:16px;line-height:23px;color:var(--on-shell);max-width:40ch}
 .band .lede + .lede{color:var(--on-shell-2);margin-top:var(--s1)}
@@ -368,8 +365,7 @@ function plan(){
 }
 function pinsList(){ if(Array.isArray(state.pins)) return state.pins.filter(id=>byId[id]); const pl=plan(); return pl.terms.length?pl.terms[0].paths.map(p=>p.id):[]; }
 function current(p){ return p.rungs.find(b=>isNow(b.id)) || p.rungs.find(b=>!isDone(b.id)) || null; }
-const topbar = () => `<div class="topbar"><a class="brand" href="#">${ICON}<span>Reading Paths</span></a>
-  <div class="sync" aria-live="polite"><span class="dot ${syncKind}" id="syncdot"></span><span id="synctext">${esc(syncText)}</span></div></div>`;
+const topbar = () => `<div class="topbar"><a class="brand" href="#">${ICON}<span>Reading Paths</span></a></div>`;
 
 // ---------- views ----------
 let lastQ='';
